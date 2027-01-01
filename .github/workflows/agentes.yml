@@ -1,0 +1,40 @@
+name: Equipa 5 Agentes IA
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  executar-agentes:
+    if: contains(github.event.issue.title, '[IA]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar OpenCode
+        run: npm install -g opencode-ai
+
+      - name: Configurar Git
+        run: |
+          git config user.name "Agentes IA"
+          git config user.email "actions@github.com"
+
+      - name: Rodar os 5 Agentes
+        run: |
+          opencode run -m opencode/deepseek-v4.1-flash-1214-free "Usa o @arquiteto para coordenar @coder, @reviewer, @tester e @gitops para resolver este pedido: ${{ github.event.issue.title }} - ${{ github.event.issue.body }}. No final faz git add, git commit e git push."
+
+      - name: Comentar na Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: 'Trabalho concluido pelos 5 agentes e enviado para o repositorio!'
+            })
