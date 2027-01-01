@@ -5,7 +5,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "GitHub Models",
       "options": {
-        "baseURL": "https://github.ai",
+        "baseURL": "https://azure.com",
         "apiKey": "{env:GITHUB_TOKEN}"
       },
       "models": {
