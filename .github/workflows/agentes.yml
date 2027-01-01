@@ -7,6 +7,7 @@ on:
 permissions:
   contents: write
   issues: write
+  models: read
 
 jobs:
   executar-agentes:
@@ -25,8 +26,10 @@ jobs:
           git config user.email "actions@github.com"
 
       - name: Rodar os 5 Agentes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          opencode run -m opencode/deepseek-v4.1-flash-1214-free "Usa o @arquiteto para coordenar @coder, @reviewer, @tester e @gitops para resolver este pedido: ${{ github.event.issue.title }} - ${{ github.event.issue.body }}. No final faz git add, git commit e git push."
+          opencode run -m github-models/openai/gpt-4o-mini "Usa o @arquiteto para coordenar @coder, @reviewer, @tester e @gitops para resolver este pedido: ${{ github.event.issue.title }} - ${{ github.event.issue.body }}. No final faz git add, git commit e git push."
 
       - name: Comentar na Issue
         uses: actions/github-script@v7
