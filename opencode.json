@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai",
+  "provider": {
+    "github": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "GitHub Models",
+      "options": {
+        "baseURL": "https://github.ai",
+        "apiKey": "{env:GITHUB_TOKEN}"
+      },
+      "models": {
+        "openai/gpt-4o-mini": {
+          "name": "GPT-4o Mini (GitHub)"
+        }
+      }
+    }
+  },
+  "model": "github/openai/gpt-4o-mini"
+}
