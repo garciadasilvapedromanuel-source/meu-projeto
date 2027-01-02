@@ -1,25 +1,36 @@
-import os, json, urllib.request, subprocess
+import os, json, urllib.request, urllib.error, subprocess
 
-TOKEN = os.environ["GITHUB_TOKEN"]
+TOKEN = os.environ.get("GH_PAT") or os.environ["GITHUB_TOKEN"]
 PEDIDO = os.environ["PEDIDO"]
 URL = "https://" + "models." + "github.ai" + "/inference/chat/completions"
 
 def chamar_agente(papel, instrucao, contexto):
-    print(f"\n>>> [{papel}] A processar...")
+    print(f"\n>>> [{papel}] A trabalhar...")
     dados = json.dumps({
         "model": "openai/gpt-4o-mini",
         "messages": [
             {"role": "system", "content": instrucao},
             {"role": "user", "content": contexto}
         ],
-        "temperature": 0.2
+        "temperature": 0.2,
+        "max_tokens": 4000
     }).encode("utf-8")
     req = urllib.request.Request(URL, data=dados, headers={
         "Authorization": f"Bearer {TOKEN}",
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "Equipa-5-Agentes-IA"
     })
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.loads(resp.read().decode("utf-8"))["choices"][0]["message"]["content"]
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            corpo = resp.read().decode("utf-8").strip()
+            if not corpo:
+                raise ValueError(f"Resposta vazia (HTTP {resp.status})")
+            return json.loads(corpo)["choices"][0]["message"]["content"]
+    except urllib.error.HTTPError as e:
+        print(f"ERRO HTTP {e.code}: {e.read().decode('utf-8', errors='ignore')}")
+        raise
 
 arvore = []
 for root, dirs, files in os.walk("."):
@@ -47,7 +58,7 @@ codigo_final = chamar_agente(
 
 limpo = codigo_final.strip()
 if limpo.startswith("```"):
-    limpo = limpo.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+    limpo = limpo.split("\n", 1).rsplit("```", 1)[0].strip()
 
 dados_ficheiros = json.loads(limpo)["ficheiros"]
 

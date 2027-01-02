@@ -26,6 +26,7 @@ jobs:
       - name: Rodar os 5 Agentes (Ultra-Rapido)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
           PEDIDO: "${{ github.event.issue.title }} - ${{ github.event.issue.body }}"
         run: python3 .github/scripts/equipa.py
 
