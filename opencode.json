@@ -8,7 +8,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "GitHub Models",
       "options": {
-        "baseURL": "https://azure.com",
+        "baseURL": "https://models.inference.azure.com",
         "apiKey": "{env:GITHUB_TOKEN}"
       },
       "models": {
