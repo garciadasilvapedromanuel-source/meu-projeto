@@ -2,7 +2,7 @@ import os, json, urllib.request, subprocess
 
 TOKEN = os.environ["GITHUB_TOKEN"]
 PEDIDO = os.environ["PEDIDO"]
-HOST = "models.inference." + "azure.com"
+HOST = "models." + "inference." + "ai." + "azure.com"
 URL = f"https://{HOST}/chat/completions"
 
 def chamar_agente(papel, instrucao, contexto):
