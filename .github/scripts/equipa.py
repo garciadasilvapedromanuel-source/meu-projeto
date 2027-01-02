@@ -5,7 +5,7 @@ PEDIDO = os.environ["PEDIDO"]
 URL = "https://" + "models." + "github.ai" + "/inference/chat/completions"
 
 def chamar_agente(papel, instrucao, contexto):
-    print(f"\n>>> [{papel}] A processar em {URL}...")
+    print(f"\n>>> [{papel}] A processar...")
     dados = json.dumps({
         "model": "openai/gpt-4o-mini",
         "messages": [
