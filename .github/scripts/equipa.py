@@ -2,13 +2,13 @@ import os, json, urllib.request, subprocess
 
 TOKEN = os.environ["GITHUB_TOKEN"]
 PEDIDO = os.environ["PEDIDO"]
-HOST = "models." + "inference." + "ai." + "azure.com"
+HOST = "models.github.ai/inference"
 URL = f"https://{HOST}/chat/completions"
 
 def chamar_agente(papel, instrucao, contexto):
     print(f"\n>>> [{papel}] A processar...")
     dados = json.dumps({
-        "model": "gpt-4o-mini",
+        "model": "openai/gpt-4o-mini",
         "messages": [
             {"role": "system", "content": instrucao},
             {"role": "user", "content": contexto}
