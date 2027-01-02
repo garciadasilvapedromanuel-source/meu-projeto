@@ -13,6 +13,7 @@ jobs:
   executar-agentes:
     if: contains(github.event.issue.title, '[IA]')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Baixar repositorio
         uses: actions/checkout@v4
